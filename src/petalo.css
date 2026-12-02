@@ -1,0 +1,897 @@
+/* ============================================================
+   PÉTALO — un tema de Obsidian para leer y trabajar a gusto
+   Papel cálido, letra de libro, carpetas con color.
+   Pensado para quien no viene de la informática.
+
+   Licencia MIT. Fuentes incluidas bajo SIL Open Font License 1.1:
+   Source Serif 4 (Adobe) y DM Sans (Colophon Foundry / Google).
+   ============================================================ */
+
+/*@FUENTES@*/
+
+/* ============================================================
+   1. BASE: letras, medidas y color de acento
+   ============================================================ */
+
+body {
+  /* Letra de libro para leer; letra limpia para los menús */
+  --font-text-theme: "Petalo Serif", "Charter", "Iowan Old Style", "Georgia", "Cambria", serif;
+  --font-interface-theme: "Petalo Sans", -apple-system, "Segoe UI", "Helvetica Neue", sans-serif;
+  --font-monospace-theme: "SF Mono", "Menlo", "Cascadia Mono", "Consolas", monospace;
+
+  /* El texto de las notas se ve un poco más grande que el ajuste de Obsidian
+     (16 → 19 px). Sigue obedeciendo a Ajustes → Apariencia → Tamaño de fuente. */
+  --petalo-escala: 1.1875;
+
+  --line-height-normal: 1.7;
+  --line-height-tight: 1.3;
+  --file-line-width: 680px;
+  --p-spacing: 1.15rem;
+  --heading-spacing: 2.4rem;
+  --bold-weight: 650;
+
+  /* Menús y barra lateral: nada diminuto */
+  --font-ui-smaller: 12.5px;
+  --font-ui-small: 14px;
+  --font-ui-medium: 15.5px;
+  --font-ui-large: 20px;
+  --nav-item-size: 15px;
+  --nav-item-weight: 500;
+  --icon-stroke: 1.75px;
+
+  /* Esquinas suaves en todo */
+  --radius-s: 6px;
+  --radius-m: 10px;
+  --radius-l: 14px;
+  --radius-xl: 18px;
+  --input-radius: 10px;
+  --input-height: 34px;
+  --modal-radius: 18px;
+  --callout-radius: 14px;
+  --checkbox-radius: 6px;
+  --checkbox-size: 1.05em;
+  --tab-radius-active: 10px 10px 0 0;
+
+  /* Títulos */
+  --h1-size: 2em;     --h1-weight: 700; --h1-line-height: 1.18;
+  --h2-size: 1.45em;  --h2-weight: 650; --h2-line-height: 1.25;
+  --h3-size: 1.08em;  --h3-weight: 700; --h3-line-height: 1.35;
+  --h4-size: 0.84em;  --h4-weight: 700;
+  --h5-size: 0.84em;  --h5-weight: 600;
+  --h6-size: 0.84em;  --h6-weight: 500;
+  --h3-font: var(--font-interface);
+  --h4-font: var(--font-interface);
+  --h5-font: var(--font-interface);
+  --h6-font: var(--font-interface);
+
+  /* Color de acento por defecto: rosa malva.
+     Si eliges otro en Ajustes → Apariencia → Color acentuado, todo el tema
+     (títulos, enlaces, botones) cambia con él. */
+  --accent-h: 335;
+  --accent-s: 44%;
+  --accent-l: 46%;
+
+  /* Colores de carpeta por defecto (ver sección 5) */
+  --petalo-c0: #C2577A;
+  --petalo-c1: #8E5BC7;
+  --petalo-c2: #2FA79B;
+  --petalo-c3: #D9A514;
+  --petalo-c4: #E07B2E;
+  --petalo-c5: #D1453B;
+  --petalo-c6: #4A86D9;
+  --petalo-c7: #D95C9F;
+  --petalo-c8: #5BA83C;
+  --petalo-c9: #9A7350;
+}
+
+/* ---------- Claro: papel cálido ---------- */
+.theme-light {
+  --petalo-acento: hsl(var(--accent-h), var(--accent-s), var(--accent-l));
+  --petalo-acento-fuerte: hsl(var(--accent-h), var(--accent-s), calc(var(--accent-l) - 9%));
+  --petalo-titulo: hsl(var(--accent-h), calc(var(--accent-s) - 2%), 25%);
+  --petalo-suave: hsl(var(--accent-h), 55%, 93%);
+  --petalo-suave-2: hsl(var(--accent-h), 50%, 96.5%);
+
+  --background-primary: #FDFAF7;
+  --background-primary-alt: #F8F2ED;
+  --background-secondary: #F5EEE8;
+  --background-secondary-alt: #F0E6DF;
+  --background-modifier-border: #E9DED6;
+  --background-modifier-border-hover: #DCCCC2;
+  --background-modifier-border-focus: var(--petalo-acento);
+  --background-modifier-hover: hsla(var(--accent-h), 40%, 45%, 0.07);
+  --background-modifier-active-hover: hsla(var(--accent-h), 40%, 45%, 0.12);
+  --background-modifier-form-field: #FFFFFF;
+
+  --text-normal: #2E2A2B;
+  --text-muted: #6B5F62;
+  --text-faint: #A1959A;
+  --text-on-accent: #FFFFFF;
+  --text-selection: hsla(var(--accent-h), 60%, 55%, 0.2);
+  --text-highlight-bg: #FCE7A8;
+
+  --code-background: #F4ECE6;
+  --code-normal: var(--petalo-titulo);
+
+  --petalo-sombra: 0 1px 2px rgba(70, 40, 50, 0.05), 0 8px 28px rgba(70, 40, 50, 0.10);
+  --petalo-neutro: #B5A9A4;
+}
+
+/* ---------- Oscuro: atardecer ----------
+   No es negro: es un tono medio, cálido, teñido con el color de acento.
+   La hoja es un punto más clara que lo que la rodea, como papel sobre la mesa. */
+.theme-dark {
+  --petalo-acento: hsl(var(--accent-h), calc(var(--accent-s) + 26%), 77%);
+  --petalo-acento-fuerte: hsl(var(--accent-h), calc(var(--accent-s) + 30%), 84%);
+  --petalo-titulo: hsl(var(--accent-h), calc(var(--accent-s) + 14%), 90%);
+  --petalo-suave: hsl(var(--accent-h), 22%, 30%);
+  --petalo-suave-2: hsl(var(--accent-h), 15%, 25.5%);
+
+  --background-primary: hsl(var(--accent-h), 10%, 21.5%);
+  --background-primary-alt: hsl(var(--accent-h), 10%, 24%);
+  --background-secondary: hsl(var(--accent-h), 12%, 17.5%);
+  --background-secondary-alt: hsl(var(--accent-h), 13%, 15%);
+  --background-modifier-border: hsl(var(--accent-h), 9%, 28.5%);
+  --background-modifier-border-hover: hsl(var(--accent-h), 9%, 37%);
+  --background-modifier-border-focus: var(--petalo-acento);
+  --background-modifier-hover: hsla(var(--accent-h), 60%, 82%, 0.08);
+  --background-modifier-active-hover: hsla(var(--accent-h), 60%, 82%, 0.14);
+  --background-modifier-form-field: hsl(var(--accent-h), 10%, 25.5%);
+
+  --text-normal: #F1E9E5;
+  --text-muted: #C3B6B8;
+  --text-faint: #978A8E;
+  --text-on-accent: hsl(var(--accent-h), 25%, 14%);
+  --text-selection: hsla(var(--accent-h), 70%, 75%, 0.28);
+  --text-highlight-bg: rgba(244, 204, 112, 0.30);
+
+  --code-background: hsl(var(--accent-h), 10%, 26.5%);
+  --code-normal: var(--petalo-titulo);
+
+  /* Sobre fondo oscuro la letra pierde cuerpo: más aire entre líneas */
+  --line-height-normal: 1.76;
+
+  --petalo-sombra: 0 1px 2px rgba(0, 0, 0, 0.22), 0 12px 34px rgba(0, 0, 0, 0.36);
+  --petalo-neutro: hsl(var(--accent-h), 8%, 52%);
+
+  /* Los colores de carpeta de fábrica, un punto más luminosos */
+  --petalo-c0: #E07A9C;
+  --petalo-c1: #AE84E0;
+  --petalo-c2: #4CC4B7;
+  --petalo-c3: #EBC041;
+  --petalo-c4: #F09A55;
+  --petalo-c5: #EC6F64;
+  --petalo-c6: #74A6EE;
+  --petalo-c7: #EE82BB;
+  --petalo-c8: #84C766;
+  --petalo-c9: #BE9A78;
+}
+
+/* …y un punto más de peso y de espacio entre letras */
+.theme-dark .markdown-preview-view,
+.theme-dark .markdown-source-view.mod-cm6 .cm-scroller {
+  font-weight: 430;
+  letter-spacing: 0.004em;
+}
+/* La hoja se separa de la barra lateral con una línea de luz muy fina */
+.theme-dark .workspace-split.mod-root {
+  box-shadow: -1px 0 0 hsla(var(--accent-h), 30%, 85%, 0.06);
+}
+/* El punto de carpeta, sin el aro oscuro que se usa en claro */
+.theme-dark .nav-folder-title-content::before,
+.theme-dark .nav-file-title-content::before {
+  box-shadow: 0 0 0 1px hsla(0, 0%, 100%, 0.10);
+}
+.theme-dark .markdown-rendered img {
+  filter: brightness(0.94);
+}
+
+/* ---------- Colores que comparten claro y oscuro ---------- */
+.theme-light, .theme-dark {
+  --interactive-accent: var(--petalo-acento);
+  --interactive-accent-hover: var(--petalo-acento-fuerte);
+  --text-accent: var(--petalo-acento);
+  --text-accent-hover: var(--petalo-acento-fuerte);
+
+  --h1-color: var(--petalo-titulo);
+  --h2-color: var(--petalo-titulo);
+  --h3-color: var(--petalo-acento-fuerte);
+  --h4-color: var(--text-muted);
+  --h5-color: var(--text-muted);
+  --h6-color: var(--text-faint);
+  --inline-title-color: var(--text-faint);
+
+  --bold-color: inherit;
+  --italic-color: inherit;
+  --link-color: var(--petalo-acento);
+  --link-color-hover: var(--petalo-acento-fuerte);
+  --link-external-color: var(--petalo-acento);
+  --link-external-color-hover: var(--petalo-acento-fuerte);
+  --link-unresolved-color: var(--text-muted);
+  --link-unresolved-opacity: 1;
+  --link-decoration: underline;
+  --link-decoration-hover: underline;
+  --link-external-decoration: underline;
+  --link-decoration-thickness: 1.5px;
+
+  --list-marker-color: var(--petalo-acento);
+  --list-marker-color-hover: var(--petalo-acento-fuerte);
+  --list-indent: 1.9em;
+  --list-spacing: 0.2em;
+  --checkbox-color: var(--petalo-acento);
+  --checkbox-color-hover: var(--petalo-acento-fuerte);
+  --checkbox-border-color: var(--background-modifier-border-hover);
+  --checklist-done-color: var(--text-faint);
+
+  --blockquote-border-color: var(--petalo-acento);
+  --blockquote-border-thickness: 3px;
+  --blockquote-background-color: var(--petalo-suave-2);
+  --blockquote-color: var(--text-normal);
+  --blockquote-font-style: normal;
+
+  --hr-color: var(--background-modifier-border-hover);
+  --hr-thickness: 1px;
+
+  --tag-color: var(--petalo-acento-fuerte);
+  --tag-color-hover: var(--petalo-acento-fuerte);
+  --tag-background: var(--petalo-suave);
+  --tag-background-hover: var(--petalo-suave);
+  --tag-radius: 999px;
+  --tag-padding-x: 0.7em;
+  --tag-padding-y: 0.2em;
+
+  --table-header-background: var(--petalo-suave-2);
+  --table-header-color: var(--petalo-titulo);
+  --table-header-weight: 700;
+  --table-border-color: var(--background-modifier-border);
+  --table-row-alt-background: var(--background-primary-alt);
+
+  --divider-color: var(--background-modifier-border);
+  --ribbon-background: var(--background-secondary);
+  --ribbon-background-collapsed: var(--background-secondary);
+  --titlebar-background: var(--background-secondary);
+  --titlebar-background-focused: var(--background-secondary);
+  --tab-container-background: var(--background-secondary);
+  --tab-outline-color: var(--background-modifier-border);
+  --tab-text-color-focused-active: var(--text-normal);
+  --status-bar-background: var(--background-secondary);
+  --status-bar-border-color: var(--background-modifier-border);
+  --status-bar-text-color: var(--text-faint);
+
+  --nav-item-color: var(--text-normal);
+  --nav-item-color-hover: var(--text-normal);
+  --nav-item-color-active: var(--text-normal);
+  --nav-item-color-selected: var(--text-normal);
+  --nav-item-weight-active: 650;
+  --nav-collapse-icon-color: var(--text-faint);
+  --nav-collapse-icon-color-collapsed: var(--text-faint);
+  --nav-indentation-guide-width: 2px;
+
+  --prompt-border-color: var(--background-modifier-border);
+  --metadata-label-text-color: var(--text-muted);
+  --metadata-input-text-color: var(--text-normal);
+
+  /* Vista de grafo */
+  --graph-node: var(--petalo-neutro);
+  --graph-node-unresolved: var(--background-modifier-border-hover);
+  --graph-node-focused: var(--petalo-acento);
+  --graph-line: var(--background-modifier-border-hover);
+  --graph-text: var(--text-muted);
+}
+
+/* ============================================================
+   2. LECTURA: que dé gusto leer
+   ============================================================ */
+
+.markdown-preview-view,
+.markdown-source-view.mod-cm6 .cm-scroller {
+  font-size: calc(var(--font-text-size) * var(--petalo-escala));
+  font-optical-sizing: auto;
+  text-rendering: optimizeLegibility;
+  font-variant-numeric: lining-nums proportional-nums;
+}
+
+.markdown-rendered p,
+.markdown-rendered li {
+  text-wrap: pretty;
+  hanging-punctuation: first;
+}
+
+/* El nombre del archivo: una etiqueta discreta encima, no un segundo título */
+body {
+  --inline-title-font: var(--font-interface);
+  --inline-title-size: 0.68em;
+  --inline-title-weight: 600;
+  --inline-title-line-height: 1.4;
+}
+.markdown-preview-view .inline-title,
+.markdown-source-view.mod-cm6 .inline-title,
+.inline-title {
+  letter-spacing: 0.09em;
+  text-transform: uppercase;
+  font-variant-numeric: lining-nums;
+  margin-bottom: 1.4em;
+}
+
+/* --- Títulos --- */
+.markdown-rendered h1,
+.markdown-rendered h2,
+.HyperMD-header-1,
+.HyperMD-header-2 {
+  letter-spacing: -0.012em;
+  text-wrap: balance;
+  font-variant-numeric: lining-nums;
+}
+
+.markdown-rendered h1 {
+  margin-bottom: 0.7em;
+}
+
+/* Título de sección: una rayita de color encima marca el cambio de tema */
+.markdown-rendered h2 {
+  margin-top: 2.6em;
+  margin-bottom: 0.65em;
+}
+.markdown-rendered h2::before {
+  content: "";
+  display: block;
+  width: 2.1rem;
+  height: 3px;
+  margin-bottom: 0.75em;
+  border-radius: 3px;
+  background: var(--petalo-acento);
+}
+.markdown-rendered > div:first-child > h2,
+.markdown-rendered .mod-header + div > h2 {
+  margin-top: 0.4em;
+}
+
+/* Subtítulo: letra limpia y de color, para que no compita con el de sección */
+.markdown-rendered h3,
+.HyperMD-header-3 {
+  letter-spacing: 0;
+  font-variant-numeric: lining-nums;
+}
+.markdown-rendered h3 {
+  margin-top: 2em;
+  margin-bottom: 0.4em;
+}
+
+/* Niveles menores: rótulo pequeño en mayúsculas */
+.markdown-rendered :is(h4, h5, h6),
+.HyperMD-header-4, .HyperMD-header-5, .HyperMD-header-6 {
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  font-variant-numeric: lining-nums;
+}
+
+/* --- Enlaces: subrayado fino que no estorba --- */
+.markdown-rendered a,
+.cm-s-obsidian span.cm-hmd-internal-link,
+.cm-s-obsidian span.cm-link,
+.cm-s-obsidian span.cm-url {
+  text-decoration-color: color-mix(in srgb, currentColor 32%, transparent);
+  text-underline-offset: 0.2em;
+  transition: text-decoration-color 120ms ease;
+}
+.markdown-rendered a:hover,
+.cm-s-obsidian span.cm-hmd-internal-link:hover {
+  text-decoration-color: currentColor;
+}
+.markdown-rendered a.internal-link.is-unresolved {
+  text-decoration-style: dashed;
+}
+
+/* --- Listas --- */
+.markdown-rendered li {
+  margin-bottom: 0.3em;
+}
+.markdown-rendered ul > li::marker {
+  font-size: 1.05em;
+}
+.markdown-rendered ol > li::marker {
+  font-family: var(--font-interface);
+  font-size: 0.85em;
+  font-weight: 700;
+  font-variant-numeric: lining-nums tabular-nums;
+}
+
+/* Tareas: casilla redonda; lo hecho se apaga sin tachón agresivo */
+.markdown-rendered .task-list-item.is-checked {
+  text-decoration-color: color-mix(in srgb, currentColor 40%, transparent);
+}
+
+/* --- Citas: tarjeta suave --- */
+.markdown-rendered blockquote {
+  margin-inline: 0;
+  padding: 0.75em 1.2em;
+  border-radius: 0 var(--radius-m) var(--radius-m) 0;
+}
+.markdown-rendered blockquote p:first-child { margin-top: 0; }
+.markdown-rendered blockquote p:last-child { margin-bottom: 0; }
+
+/* --- Código y rutas de archivo: pequeño, en píldora --- */
+.markdown-rendered :not(pre) > code,
+.cm-s-obsidian span.cm-inline-code {
+  font-size: 0.8em;
+  padding: 0.15em 0.45em;
+  border-radius: var(--radius-s);
+  font-variant-numeric: lining-nums;
+}
+.markdown-rendered pre {
+  padding: 1em 1.2em;
+  border-radius: var(--radius-m);
+  border: 1px solid var(--background-modifier-border);
+  font-size: 0.8em;
+  line-height: 1.6;
+}
+
+/* --- Tablas: limpias, redondeadas, fáciles de recorrer con la vista --- */
+.markdown-rendered table {
+  border-collapse: separate;
+  border-spacing: 0;
+  border: 1px solid var(--table-border-color);
+  border-radius: var(--radius-m);
+  overflow: hidden;
+  font-family: var(--font-interface);
+  font-size: 0.8em;
+  line-height: 1.5;
+  font-variant-numeric: lining-nums tabular-nums;
+}
+.markdown-rendered th,
+.markdown-rendered td {
+  border: 0 !important;
+  border-bottom: 1px solid var(--table-border-color) !important;
+  padding: 0.6em 0.95em;
+  vertical-align: top;
+}
+.markdown-rendered th {
+  font-size: 0.92em;
+  letter-spacing: 0.03em;
+  text-align: start;
+}
+.markdown-rendered tbody tr:last-child td { border-bottom: 0 !important; }
+.markdown-rendered tbody tr:nth-child(even) { background: var(--table-row-alt-background); }
+@media (hover: hover) {
+  .markdown-rendered tbody tr:hover { background: var(--petalo-suave-2); }
+}
+
+/* --- Recuadros (callouts) --- */
+.callout {
+  padding: 0.95em 1.2em;
+  border: 0;
+  mix-blend-mode: normal;
+  /* Obsidian da el color del recuadro a veces como «r, g, b» y a veces como #hex:
+     color-mix vale para los dos */
+  background-color: color-mix(in srgb, rgb(var(--callout-color)) 9%, transparent);
+  background-color: color-mix(in srgb, var(--callout-color) 9%, transparent);
+}
+.theme-dark .callout {
+  background-color: color-mix(in srgb, rgb(var(--callout-color)) 14%, transparent);
+  background-color: color-mix(in srgb, var(--callout-color) 14%, transparent);
+}
+.callout-title {
+  font-family: var(--font-interface);
+  font-size: 0.86em;
+  font-weight: 700;
+  letter-spacing: 0.01em;
+  gap: 0.5em;
+}
+.callout-content {
+  font-size: 0.96em;
+}
+
+/* --- Separador: corto y centrado --- */
+.markdown-rendered hr {
+  width: 28%;
+  margin: 2.6em auto;
+}
+
+/* --- Imágenes, subrayador, notas al pie --- */
+.markdown-rendered img {
+  border-radius: var(--radius-m);
+}
+.markdown-rendered mark,
+.cm-s-obsidian span.cm-highlight {
+  padding: 0.06em 0.18em;
+  border-radius: 4px;
+  color: inherit;
+}
+.markdown-rendered .footnotes {
+  font-size: 0.86em;
+  color: var(--text-muted);
+}
+
+/* --- Propiedades de la nota (la cabecera con datos): recogidas y discretas --- */
+.metadata-container {
+  font-family: var(--font-interface);
+  --metadata-label-font-size: 13.5px;
+  --metadata-input-font-size: 13.5px;
+  padding: 0.55em 0.9em;
+  margin-bottom: 1.8em;
+  border-radius: var(--radius-m);
+  background: var(--background-primary-alt);
+}
+.metadata-properties-heading { display: none; }
+
+/* --- Notas incrustadas --- */
+.markdown-embed {
+  border: 1px solid var(--background-modifier-border);
+  border-inline-start: 1px solid var(--background-modifier-border);
+  border-radius: var(--radius-l);
+  padding: 0.3em 1.3em;
+}
+
+/* --- Al editar: los símbolos de Markdown, apagados --- */
+.cm-s-obsidian .cm-formatting {
+  opacity: 0.45;
+}
+.cm-s-obsidian .cm-line.cm-active .cm-formatting {
+  opacity: 0.8;
+}
+
+/* ============================================================
+   3. BARRA LATERAL: encontrar un documento sin pensar
+   ============================================================ */
+
+.nav-files-container {
+  --petalo-c: var(--petalo-neutro);
+  padding-inline: 8px;
+  padding-bottom: 40px;
+}
+
+/* Cada carpeta lleva su color a todo lo que tiene dentro */
+.nav-folder {
+  --nav-indentation-guide-color: color-mix(in srgb, var(--petalo-c) 38%, transparent);
+}
+
+.nav-folder-title,
+.nav-file-title {
+  padding-block: 6px;
+  margin-bottom: 1px;
+  border-radius: var(--radius-m);
+  line-height: 1.35;
+  transition: background-color 120ms ease, color 120ms ease;
+}
+
+/* El punto de color de la carpeta */
+.nav-folder-title-content::before,
+.nav-file-title-content::before {
+  content: "";
+  flex: none;
+  width: 9px;
+  height: 9px;
+  margin-inline-end: 9px;
+  border-radius: 3px;
+  background: var(--petalo-c);
+  box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--petalo-c) 72%, #3a2a2f);
+  vertical-align: 0.02em;
+}
+.nav-folder-title-content::before {
+  display: inline-block;
+}
+/* Los archivos solo llevan punto si tienen color propio (ver herramientas/) */
+.nav-file-title-content::before {
+  display: var(--petalo-punto-archivo, none);
+  border-radius: 50%;
+}
+
+/* Carpeta: con peso. Abierta: se nota. */
+.nav-folder-title {
+  font-weight: 500;
+}
+.nav-folder:not(.is-collapsed) > .nav-folder-title {
+  font-weight: 700;
+}
+.nav-folder.mod-root > .nav-folder-title {
+  display: none;
+}
+
+/* Archivos: un punto más ligeros que las carpetas */
+.nav-file-title {
+  color: var(--text-muted);
+  font-weight: 400;
+}
+
+@media (hover: hover) {
+  .nav-folder-title:hover,
+  .nav-file-title:hover {
+    background-color: color-mix(in srgb, var(--petalo-c) 11%, transparent);
+    color: var(--text-normal);
+  }
+}
+
+/* El documento abierto: teñido con el color de su carpeta */
+.nav-file-title.is-active,
+.nav-file-title.is-active:hover,
+.nav-folder-title.is-active {
+  background-color: color-mix(in srgb, var(--petalo-c) 19%, transparent);
+  color: var(--text-normal);
+  font-weight: 650;
+}
+.nav-file-title.is-active {
+  box-shadow: inset 3px 0 0 var(--petalo-c);
+}
+.nav-file-title.has-focus,
+.nav-folder-title.has-focus {
+  box-shadow: inset 0 0 0 2px color-mix(in srgb, var(--petalo-c) 60%, transparent);
+}
+
+/* Etiqueta del tipo de archivo (HTML, PDF…) */
+.nav-file-tag {
+  font-size: 10px;
+  letter-spacing: 0.06em;
+  border-radius: 5px;
+  padding: 1px 5px;
+  background: var(--background-modifier-border);
+  color: var(--text-muted);
+}
+
+/* Botones de arriba del explorador */
+.nav-header {
+  padding-block: 10px 6px;
+}
+.nav-buttons-container {
+  gap: 4px;
+}
+
+/* Selector de bóveda (abajo) */
+.workspace-drawer-vault-switcher,
+.workspace-sidedock-vault-profile {
+  border-top: 1px solid var(--background-modifier-border);
+}
+.workspace-drawer-vault-name,
+.workspace-sidedock-vault-profile .workspace-drawer-vault-name {
+  font-weight: 700;
+  color: var(--text-normal);
+}
+
+/* --- Buscar: caja grande y clara --- */
+.search-input-container input,
+input[type="search"],
+input[type="text"],
+input[type="email"],
+input[type="password"],
+input[type="number"],
+textarea,
+.dropdown {
+  border-radius: var(--input-radius);
+  border-color: var(--background-modifier-border-hover);
+}
+.search-input-container input {
+  height: 38px;
+  font-size: 15px;
+}
+.search-result-file-title {
+  border-radius: var(--radius-s);
+  font-weight: 650;
+  color: var(--text-normal);
+}
+.search-result-file-matches {
+  border-radius: var(--radius-m);
+  font-size: 14px;
+  line-height: 1.5;
+}
+.search-result-file-matched-text {
+  background: var(--text-highlight-bg);
+  color: var(--text-normal);
+  border-radius: 3px;
+  padding: 0 2px;
+}
+
+/* --- Paneles de la derecha (enlaces, esquema, etiquetas) --- */
+.tree-item-self {
+  border-radius: var(--radius-s);
+}
+.tree-item-flair {
+  font-size: 11.5px;
+  border-radius: 999px;
+  padding: 1px 7px;
+  background: var(--background-modifier-border);
+  color: var(--text-muted);
+}
+
+/* ============================================================
+   4. EL RESTO DE LA INTERFAZ
+   ============================================================ */
+
+/* Tira de iconos de la izquierda */
+.workspace-ribbon.mod-left {
+  border-inline-end: 1px solid var(--background-modifier-border);
+}
+.side-dock-ribbon-action,
+.clickable-icon {
+  border-radius: var(--radius-m);
+  transition: background-color 120ms ease, color 120ms ease;
+}
+@media (hover: hover) {
+  .side-dock-ribbon-action:hover,
+  .clickable-icon:hover {
+    color: var(--petalo-acento-fuerte);
+  }
+}
+.clickable-icon.is-active,
+.workspace-tab-header.is-active .workspace-tab-header-inner-icon {
+  color: var(--petalo-acento);
+}
+
+/* Pestañas */
+.workspace-tab-header-inner-title {
+  font-size: 14px;
+  font-weight: 500;
+}
+.workspace-tab-header.is-active .workspace-tab-header-inner-title {
+  font-weight: 650;
+}
+
+/* Cabecera de la nota: la ruta, tranquila; el nombre, legible */
+.view-header {
+  height: 44px;
+}
+.view-header-breadcrumb,
+.view-header-breadcrumb-separator {
+  color: var(--text-faint);
+  font-size: 13.5px;
+}
+.view-header-title {
+  font-size: 13.5px;
+  font-weight: 600;
+  color: var(--text-muted);
+}
+
+/* Barra de estado (abajo a la derecha) */
+.status-bar {
+  font-size: 12.5px;
+  border-radius: var(--radius-m) 0 0 0;
+  padding-inline: 10px;
+}
+
+/* Botones */
+button {
+  border-radius: var(--radius-m);
+  font-weight: 600;
+}
+button.mod-cta {
+  box-shadow: none;
+}
+.checkbox-container {
+  background-color: var(--background-modifier-border-hover);
+}
+.checkbox-container.is-enabled {
+  background-color: var(--petalo-acento);
+}
+
+/* Buscador rápido y paleta de órdenes (Cmd/Ctrl+O, Cmd/Ctrl+P):
+   la forma más fácil de encontrar un documento, así que se ve grande */
+.prompt {
+  border-radius: var(--radius-xl);
+  box-shadow: var(--petalo-sombra);
+  border: 1px solid var(--background-modifier-border);
+}
+.prompt-input-container {
+  padding: 6px 8px;
+}
+.prompt-input {
+  font-size: 18px;
+  height: 46px;
+}
+.suggestion-item {
+  border-radius: var(--radius-m);
+  padding: 9px 12px;
+  font-size: 15.5px;
+}
+.suggestion-item.is-selected {
+  background: var(--petalo-suave);
+  color: var(--text-normal);
+}
+.suggestion-highlight {
+  color: var(--petalo-acento-fuerte);
+  font-weight: 700;
+}
+.prompt-instructions {
+  font-size: 12px;
+  color: var(--text-faint);
+}
+
+/* Menús y ventanas */
+.menu {
+  border-radius: var(--radius-l);
+  padding: 6px;
+  box-shadow: var(--petalo-sombra);
+  border: 1px solid var(--background-modifier-border);
+}
+.menu-item {
+  border-radius: var(--radius-s);
+  padding-block: 6px;
+  font-size: 14.5px;
+}
+.modal {
+  box-shadow: var(--petalo-sombra);
+  border: 1px solid var(--background-modifier-border);
+}
+.modal-title {
+  font-family: var(--font-text);
+  font-weight: 700;
+  color: var(--petalo-titulo);
+}
+.tooltip {
+  border-radius: var(--radius-s);
+  font-size: 12.5px;
+  padding: 5px 9px;
+}
+.notice {
+  border-radius: var(--radius-l);
+  box-shadow: var(--petalo-sombra);
+  font-size: 14.5px;
+}
+
+/* Ajustes */
+.vertical-tab-nav-item {
+  border-radius: var(--radius-m);
+  padding-block: 7px;
+}
+.vertical-tab-nav-item.is-active {
+  background: var(--petalo-suave);
+  color: var(--text-normal);
+  font-weight: 650;
+}
+.setting-item-name {
+  font-weight: 600;
+}
+.setting-item-description {
+  line-height: 1.5;
+}
+
+/* Pestaña vacía */
+.empty-state-title {
+  font-family: var(--font-text);
+  font-weight: 700;
+  color: var(--petalo-titulo);
+}
+.empty-state-action {
+  border-radius: var(--radius-m);
+  font-size: 15.5px;
+}
+
+/* Vista previa al pasar por un enlace */
+.popover.hover-popover {
+  border-radius: var(--radius-l);
+  box-shadow: var(--petalo-sombra);
+  border: 1px solid var(--background-modifier-border);
+}
+
+/* Barras de desplazamiento finas */
+::-webkit-scrollbar {
+  width: 10px;
+  height: 10px;
+}
+::-webkit-scrollbar-thumb {
+  border: 3px solid transparent;
+  border-radius: 10px;
+  background-clip: content-box;
+  background-color: var(--background-modifier-border-hover);
+}
+::-webkit-scrollbar-thumb:hover {
+  background-color: var(--text-faint);
+}
+
+/* Foco con teclado: siempre visible */
+:focus-visible {
+  outline: 2px solid var(--petalo-acento);
+  outline-offset: 2px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  * { transition: none !important; }
+}
+
+/* ============================================================
+   5. COLORES DE CARPETA POR DEFECTO
+   Cada carpeta de primer nivel recibe un color según cómo empieza su
+   nombre, y lo hereda todo lo que tiene dentro. Es estable: no cambia al
+   desplazarse ni al abrir y cerrar carpetas.
+   Para usar los mismos colores que tu vista de grafo, mira el LÉEME
+   (herramientas/colores-del-grafo.py).
+   ============================================================ */
+
+/*@CARPETAS@*/
