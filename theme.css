@@ -321,7 +321,6 @@ body {
 .markdown-rendered p,
 .markdown-rendered li {
   text-wrap: pretty;
-  hanging-punctuation: first;
 }
 
 /* El nombre del archivo: una etiqueta discreta encima, no un segundo título */
@@ -465,10 +464,10 @@ body {
   line-height: 1.5;
   font-variant-numeric: lining-nums tabular-nums;
 }
-.markdown-rendered th,
-.markdown-rendered td {
-  border: 0 !important;
-  border-bottom: 1px solid var(--table-border-color) !important;
+.markdown-rendered table th,
+.markdown-rendered table td {
+  border: 0;
+  border-bottom: 1px solid var(--table-border-color);
   padding: 0.6em 0.95em;
   vertical-align: top;
 }
@@ -477,7 +476,7 @@ body {
   letter-spacing: 0.03em;
   text-align: start;
 }
-.markdown-rendered tbody tr:last-child td { border-bottom: 0 !important; }
+.markdown-rendered table tbody tr:last-child td { border-bottom: 0; }
 .markdown-rendered tbody tr:nth-child(even) { background: var(--table-row-alt-background); }
 @media (hover: hover) {
   .markdown-rendered tbody tr:hover { background: var(--petalo-suave-2); }
@@ -488,13 +487,9 @@ body {
   padding: 0.95em 1.2em;
   border: 0;
   mix-blend-mode: normal;
-  /* Obsidian da el color del recuadro a veces como «r, g, b» y a veces como #hex:
-     color-mix vale para los dos */
-  background-color: color-mix(in srgb, rgb(var(--callout-color)) 9%, transparent);
   background-color: color-mix(in srgb, var(--callout-color) 9%, transparent);
 }
 .theme-dark .callout {
-  background-color: color-mix(in srgb, rgb(var(--callout-color)) 14%, transparent);
   background-color: color-mix(in srgb, var(--callout-color) 14%, transparent);
 }
 .callout-title {
@@ -568,7 +563,7 @@ body {
 }
 
 /* Cada carpeta lleva su color a todo lo que tiene dentro */
-.nav-folder {
+.nav-folder-children {
   --nav-indentation-guide-color: color-mix(in srgb, var(--petalo-c) 38%, transparent);
 }
 
@@ -909,151 +904,424 @@ button.mod-cta {
 }
 
 @media (prefers-reduced-motion: reduce) {
-  * { transition: none !important; }
+  body, body * { transition-duration: 0s; }
 }
 
 /* ============================================================
    5. COLORES DE CARPETA POR DEFECTO
    Cada carpeta de primer nivel recibe un color según cómo empieza su
-   nombre, y lo hereda todo lo que tiene dentro. Es estable: no cambia al
-   desplazarse ni al abrir y cerrar carpetas.
+   nombre. Lo llevan su título, su contenido y todos los archivos de dentro
+   (por su ruta). Es estable: no cambia al desplazarse ni al abrir
+   y cerrar carpetas.
    Para usar los mismos colores que tu vista de grafo, mira el LÉEME
    (herramientas/colores-del-grafo.py).
    ============================================================ */
 
-.nav-folder:has(> .nav-folder-title[data-path^="a" i]),
-.nav-folder:has(> .nav-folder-title[data-path^="k" i]),
-.nav-folder:has(> .nav-folder-title[data-path^="u" i]) { --petalo-c: var(--petalo-c0); }
-.nav-folder:has(> .nav-folder-title[data-path^="b" i]),
-.nav-folder:has(> .nav-folder-title[data-path^="l" i]),
-.nav-folder:has(> .nav-folder-title[data-path^="v" i]) { --petalo-c: var(--petalo-c1); }
-.nav-folder:has(> .nav-folder-title[data-path^="c" i]),
-.nav-folder:has(> .nav-folder-title[data-path^="m" i]),
-.nav-folder:has(> .nav-folder-title[data-path^="w" i]) { --petalo-c: var(--petalo-c2); }
-.nav-folder:has(> .nav-folder-title[data-path^="d" i]),
-.nav-folder:has(> .nav-folder-title[data-path^="n" i]),
-.nav-folder:has(> .nav-folder-title[data-path^="x" i]) { --petalo-c: var(--petalo-c3); }
-.nav-folder:has(> .nav-folder-title[data-path^="e" i]),
-.nav-folder:has(> .nav-folder-title[data-path^="o" i]),
-.nav-folder:has(> .nav-folder-title[data-path^="y" i]) { --petalo-c: var(--petalo-c4); }
-.nav-folder:has(> .nav-folder-title[data-path^="f" i]),
-.nav-folder:has(> .nav-folder-title[data-path^="p" i]),
-.nav-folder:has(> .nav-folder-title[data-path^="z" i]) { --petalo-c: var(--petalo-c5); }
-.nav-folder:has(> .nav-folder-title[data-path^="g" i]),
-.nav-folder:has(> .nav-folder-title[data-path^="q" i]) { --petalo-c: var(--petalo-c6); }
-.nav-folder:has(> .nav-folder-title[data-path^="h" i]),
-.nav-folder:has(> .nav-folder-title[data-path^="r" i]) { --petalo-c: var(--petalo-c7); }
-.nav-folder:has(> .nav-folder-title[data-path^="i" i]),
-.nav-folder:has(> .nav-folder-title[data-path^="s" i]) { --petalo-c: var(--petalo-c8); }
-.nav-folder:has(> .nav-folder-title[data-path^="j" i]),
-.nav-folder:has(> .nav-folder-title[data-path^="t" i]) { --petalo-c: var(--petalo-c9); }
-.nav-folder:has(> .nav-folder-title[data-path^="0" i]) { --petalo-c: var(--petalo-c0); }
-.nav-folder:has(> .nav-folder-title[data-path^="1" i]) { --petalo-c: var(--petalo-c1); }
-.nav-folder:has(> .nav-folder-title[data-path^="2" i]) { --petalo-c: var(--petalo-c2); }
-.nav-folder:has(> .nav-folder-title[data-path^="3" i]) { --petalo-c: var(--petalo-c3); }
-.nav-folder:has(> .nav-folder-title[data-path^="4" i]) { --petalo-c: var(--petalo-c4); }
-.nav-folder:has(> .nav-folder-title[data-path^="5" i]) { --petalo-c: var(--petalo-c5); }
-.nav-folder:has(> .nav-folder-title[data-path^="6" i]) { --petalo-c: var(--petalo-c6); }
-.nav-folder:has(> .nav-folder-title[data-path^="7" i]) { --petalo-c: var(--petalo-c7); }
-.nav-folder:has(> .nav-folder-title[data-path^="8" i]) { --petalo-c: var(--petalo-c8); }
-.nav-folder:has(> .nav-folder-title[data-path^="9" i]) { --petalo-c: var(--petalo-c9); }
-.nav-folder:has(> .nav-folder-title[data-path^="00" i]),
-.nav-folder:has(> .nav-folder-title[data-path^="10" i]),
-.nav-folder:has(> .nav-folder-title[data-path^="20" i]),
-.nav-folder:has(> .nav-folder-title[data-path^="30" i]),
-.nav-folder:has(> .nav-folder-title[data-path^="40" i]),
-.nav-folder:has(> .nav-folder-title[data-path^="50" i]),
-.nav-folder:has(> .nav-folder-title[data-path^="60" i]),
-.nav-folder:has(> .nav-folder-title[data-path^="70" i]),
-.nav-folder:has(> .nav-folder-title[data-path^="80" i]),
-.nav-folder:has(> .nav-folder-title[data-path^="90" i]) { --petalo-c: var(--petalo-c0); }
-.nav-folder:has(> .nav-folder-title[data-path^="01" i]),
-.nav-folder:has(> .nav-folder-title[data-path^="11" i]),
-.nav-folder:has(> .nav-folder-title[data-path^="21" i]),
-.nav-folder:has(> .nav-folder-title[data-path^="31" i]),
-.nav-folder:has(> .nav-folder-title[data-path^="41" i]),
-.nav-folder:has(> .nav-folder-title[data-path^="51" i]),
-.nav-folder:has(> .nav-folder-title[data-path^="61" i]),
-.nav-folder:has(> .nav-folder-title[data-path^="71" i]),
-.nav-folder:has(> .nav-folder-title[data-path^="81" i]),
-.nav-folder:has(> .nav-folder-title[data-path^="91" i]) { --petalo-c: var(--petalo-c1); }
-.nav-folder:has(> .nav-folder-title[data-path^="02" i]),
-.nav-folder:has(> .nav-folder-title[data-path^="12" i]),
-.nav-folder:has(> .nav-folder-title[data-path^="22" i]),
-.nav-folder:has(> .nav-folder-title[data-path^="32" i]),
-.nav-folder:has(> .nav-folder-title[data-path^="42" i]),
-.nav-folder:has(> .nav-folder-title[data-path^="52" i]),
-.nav-folder:has(> .nav-folder-title[data-path^="62" i]),
-.nav-folder:has(> .nav-folder-title[data-path^="72" i]),
-.nav-folder:has(> .nav-folder-title[data-path^="82" i]),
-.nav-folder:has(> .nav-folder-title[data-path^="92" i]) { --petalo-c: var(--petalo-c2); }
-.nav-folder:has(> .nav-folder-title[data-path^="03" i]),
-.nav-folder:has(> .nav-folder-title[data-path^="13" i]),
-.nav-folder:has(> .nav-folder-title[data-path^="23" i]),
-.nav-folder:has(> .nav-folder-title[data-path^="33" i]),
-.nav-folder:has(> .nav-folder-title[data-path^="43" i]),
-.nav-folder:has(> .nav-folder-title[data-path^="53" i]),
-.nav-folder:has(> .nav-folder-title[data-path^="63" i]),
-.nav-folder:has(> .nav-folder-title[data-path^="73" i]),
-.nav-folder:has(> .nav-folder-title[data-path^="83" i]),
-.nav-folder:has(> .nav-folder-title[data-path^="93" i]) { --petalo-c: var(--petalo-c3); }
-.nav-folder:has(> .nav-folder-title[data-path^="04" i]),
-.nav-folder:has(> .nav-folder-title[data-path^="14" i]),
-.nav-folder:has(> .nav-folder-title[data-path^="24" i]),
-.nav-folder:has(> .nav-folder-title[data-path^="34" i]),
-.nav-folder:has(> .nav-folder-title[data-path^="44" i]),
-.nav-folder:has(> .nav-folder-title[data-path^="54" i]),
-.nav-folder:has(> .nav-folder-title[data-path^="64" i]),
-.nav-folder:has(> .nav-folder-title[data-path^="74" i]),
-.nav-folder:has(> .nav-folder-title[data-path^="84" i]),
-.nav-folder:has(> .nav-folder-title[data-path^="94" i]) { --petalo-c: var(--petalo-c4); }
-.nav-folder:has(> .nav-folder-title[data-path^="05" i]),
-.nav-folder:has(> .nav-folder-title[data-path^="15" i]),
-.nav-folder:has(> .nav-folder-title[data-path^="25" i]),
-.nav-folder:has(> .nav-folder-title[data-path^="35" i]),
-.nav-folder:has(> .nav-folder-title[data-path^="45" i]),
-.nav-folder:has(> .nav-folder-title[data-path^="55" i]),
-.nav-folder:has(> .nav-folder-title[data-path^="65" i]),
-.nav-folder:has(> .nav-folder-title[data-path^="75" i]),
-.nav-folder:has(> .nav-folder-title[data-path^="85" i]),
-.nav-folder:has(> .nav-folder-title[data-path^="95" i]) { --petalo-c: var(--petalo-c5); }
-.nav-folder:has(> .nav-folder-title[data-path^="06" i]),
-.nav-folder:has(> .nav-folder-title[data-path^="16" i]),
-.nav-folder:has(> .nav-folder-title[data-path^="26" i]),
-.nav-folder:has(> .nav-folder-title[data-path^="36" i]),
-.nav-folder:has(> .nav-folder-title[data-path^="46" i]),
-.nav-folder:has(> .nav-folder-title[data-path^="56" i]),
-.nav-folder:has(> .nav-folder-title[data-path^="66" i]),
-.nav-folder:has(> .nav-folder-title[data-path^="76" i]),
-.nav-folder:has(> .nav-folder-title[data-path^="86" i]),
-.nav-folder:has(> .nav-folder-title[data-path^="96" i]) { --petalo-c: var(--petalo-c6); }
-.nav-folder:has(> .nav-folder-title[data-path^="07" i]),
-.nav-folder:has(> .nav-folder-title[data-path^="17" i]),
-.nav-folder:has(> .nav-folder-title[data-path^="27" i]),
-.nav-folder:has(> .nav-folder-title[data-path^="37" i]),
-.nav-folder:has(> .nav-folder-title[data-path^="47" i]),
-.nav-folder:has(> .nav-folder-title[data-path^="57" i]),
-.nav-folder:has(> .nav-folder-title[data-path^="67" i]),
-.nav-folder:has(> .nav-folder-title[data-path^="77" i]),
-.nav-folder:has(> .nav-folder-title[data-path^="87" i]),
-.nav-folder:has(> .nav-folder-title[data-path^="97" i]) { --petalo-c: var(--petalo-c7); }
-.nav-folder:has(> .nav-folder-title[data-path^="08" i]),
-.nav-folder:has(> .nav-folder-title[data-path^="18" i]),
-.nav-folder:has(> .nav-folder-title[data-path^="28" i]),
-.nav-folder:has(> .nav-folder-title[data-path^="38" i]),
-.nav-folder:has(> .nav-folder-title[data-path^="48" i]),
-.nav-folder:has(> .nav-folder-title[data-path^="58" i]),
-.nav-folder:has(> .nav-folder-title[data-path^="68" i]),
-.nav-folder:has(> .nav-folder-title[data-path^="78" i]),
-.nav-folder:has(> .nav-folder-title[data-path^="88" i]),
-.nav-folder:has(> .nav-folder-title[data-path^="98" i]) { --petalo-c: var(--petalo-c8); }
-.nav-folder:has(> .nav-folder-title[data-path^="09" i]),
-.nav-folder:has(> .nav-folder-title[data-path^="19" i]),
-.nav-folder:has(> .nav-folder-title[data-path^="29" i]),
-.nav-folder:has(> .nav-folder-title[data-path^="39" i]),
-.nav-folder:has(> .nav-folder-title[data-path^="49" i]),
-.nav-folder:has(> .nav-folder-title[data-path^="59" i]),
-.nav-folder:has(> .nav-folder-title[data-path^="69" i]),
-.nav-folder:has(> .nav-folder-title[data-path^="79" i]),
-.nav-folder:has(> .nav-folder-title[data-path^="89" i]),
-.nav-folder:has(> .nav-folder-title[data-path^="99" i]) { --petalo-c: var(--petalo-c9); }
+.nav-folder-title[data-path^="a" i],
+.nav-folder-title[data-path^="a" i] + .nav-folder-children,
+.nav-file-title[data-path^="a" i],
+.nav-folder-title[data-path^="k" i],
+.nav-folder-title[data-path^="k" i] + .nav-folder-children,
+.nav-file-title[data-path^="k" i],
+.nav-folder-title[data-path^="u" i],
+.nav-folder-title[data-path^="u" i] + .nav-folder-children,
+.nav-file-title[data-path^="u" i] { --petalo-c: var(--petalo-c0); }
+.nav-folder-title[data-path^="b" i],
+.nav-folder-title[data-path^="b" i] + .nav-folder-children,
+.nav-file-title[data-path^="b" i],
+.nav-folder-title[data-path^="l" i],
+.nav-folder-title[data-path^="l" i] + .nav-folder-children,
+.nav-file-title[data-path^="l" i],
+.nav-folder-title[data-path^="v" i],
+.nav-folder-title[data-path^="v" i] + .nav-folder-children,
+.nav-file-title[data-path^="v" i] { --petalo-c: var(--petalo-c1); }
+.nav-folder-title[data-path^="c" i],
+.nav-folder-title[data-path^="c" i] + .nav-folder-children,
+.nav-file-title[data-path^="c" i],
+.nav-folder-title[data-path^="m" i],
+.nav-folder-title[data-path^="m" i] + .nav-folder-children,
+.nav-file-title[data-path^="m" i],
+.nav-folder-title[data-path^="w" i],
+.nav-folder-title[data-path^="w" i] + .nav-folder-children,
+.nav-file-title[data-path^="w" i] { --petalo-c: var(--petalo-c2); }
+.nav-folder-title[data-path^="d" i],
+.nav-folder-title[data-path^="d" i] + .nav-folder-children,
+.nav-file-title[data-path^="d" i],
+.nav-folder-title[data-path^="n" i],
+.nav-folder-title[data-path^="n" i] + .nav-folder-children,
+.nav-file-title[data-path^="n" i],
+.nav-folder-title[data-path^="x" i],
+.nav-folder-title[data-path^="x" i] + .nav-folder-children,
+.nav-file-title[data-path^="x" i] { --petalo-c: var(--petalo-c3); }
+.nav-folder-title[data-path^="e" i],
+.nav-folder-title[data-path^="e" i] + .nav-folder-children,
+.nav-file-title[data-path^="e" i],
+.nav-folder-title[data-path^="o" i],
+.nav-folder-title[data-path^="o" i] + .nav-folder-children,
+.nav-file-title[data-path^="o" i],
+.nav-folder-title[data-path^="y" i],
+.nav-folder-title[data-path^="y" i] + .nav-folder-children,
+.nav-file-title[data-path^="y" i] { --petalo-c: var(--petalo-c4); }
+.nav-folder-title[data-path^="f" i],
+.nav-folder-title[data-path^="f" i] + .nav-folder-children,
+.nav-file-title[data-path^="f" i],
+.nav-folder-title[data-path^="p" i],
+.nav-folder-title[data-path^="p" i] + .nav-folder-children,
+.nav-file-title[data-path^="p" i],
+.nav-folder-title[data-path^="z" i],
+.nav-folder-title[data-path^="z" i] + .nav-folder-children,
+.nav-file-title[data-path^="z" i] { --petalo-c: var(--petalo-c5); }
+.nav-folder-title[data-path^="g" i],
+.nav-folder-title[data-path^="g" i] + .nav-folder-children,
+.nav-file-title[data-path^="g" i],
+.nav-folder-title[data-path^="q" i],
+.nav-folder-title[data-path^="q" i] + .nav-folder-children,
+.nav-file-title[data-path^="q" i] { --petalo-c: var(--petalo-c6); }
+.nav-folder-title[data-path^="h" i],
+.nav-folder-title[data-path^="h" i] + .nav-folder-children,
+.nav-file-title[data-path^="h" i],
+.nav-folder-title[data-path^="r" i],
+.nav-folder-title[data-path^="r" i] + .nav-folder-children,
+.nav-file-title[data-path^="r" i] { --petalo-c: var(--petalo-c7); }
+.nav-folder-title[data-path^="i" i],
+.nav-folder-title[data-path^="i" i] + .nav-folder-children,
+.nav-file-title[data-path^="i" i],
+.nav-folder-title[data-path^="s" i],
+.nav-folder-title[data-path^="s" i] + .nav-folder-children,
+.nav-file-title[data-path^="s" i] { --petalo-c: var(--petalo-c8); }
+.nav-folder-title[data-path^="j" i],
+.nav-folder-title[data-path^="j" i] + .nav-folder-children,
+.nav-file-title[data-path^="j" i],
+.nav-folder-title[data-path^="t" i],
+.nav-folder-title[data-path^="t" i] + .nav-folder-children,
+.nav-file-title[data-path^="t" i] { --petalo-c: var(--petalo-c9); }
+.nav-folder-title[data-path^="0" i],
+.nav-folder-title[data-path^="0" i] + .nav-folder-children,
+.nav-file-title[data-path^="0" i] { --petalo-c: var(--petalo-c0); }
+.nav-folder-title[data-path^="1" i],
+.nav-folder-title[data-path^="1" i] + .nav-folder-children,
+.nav-file-title[data-path^="1" i] { --petalo-c: var(--petalo-c1); }
+.nav-folder-title[data-path^="2" i],
+.nav-folder-title[data-path^="2" i] + .nav-folder-children,
+.nav-file-title[data-path^="2" i] { --petalo-c: var(--petalo-c2); }
+.nav-folder-title[data-path^="3" i],
+.nav-folder-title[data-path^="3" i] + .nav-folder-children,
+.nav-file-title[data-path^="3" i] { --petalo-c: var(--petalo-c3); }
+.nav-folder-title[data-path^="4" i],
+.nav-folder-title[data-path^="4" i] + .nav-folder-children,
+.nav-file-title[data-path^="4" i] { --petalo-c: var(--petalo-c4); }
+.nav-folder-title[data-path^="5" i],
+.nav-folder-title[data-path^="5" i] + .nav-folder-children,
+.nav-file-title[data-path^="5" i] { --petalo-c: var(--petalo-c5); }
+.nav-folder-title[data-path^="6" i],
+.nav-folder-title[data-path^="6" i] + .nav-folder-children,
+.nav-file-title[data-path^="6" i] { --petalo-c: var(--petalo-c6); }
+.nav-folder-title[data-path^="7" i],
+.nav-folder-title[data-path^="7" i] + .nav-folder-children,
+.nav-file-title[data-path^="7" i] { --petalo-c: var(--petalo-c7); }
+.nav-folder-title[data-path^="8" i],
+.nav-folder-title[data-path^="8" i] + .nav-folder-children,
+.nav-file-title[data-path^="8" i] { --petalo-c: var(--petalo-c8); }
+.nav-folder-title[data-path^="9" i],
+.nav-folder-title[data-path^="9" i] + .nav-folder-children,
+.nav-file-title[data-path^="9" i] { --petalo-c: var(--petalo-c9); }
+.nav-folder-title[data-path^="00" i],
+.nav-folder-title[data-path^="00" i] + .nav-folder-children,
+.nav-file-title[data-path^="00" i],
+.nav-folder-title[data-path^="10" i],
+.nav-folder-title[data-path^="10" i] + .nav-folder-children,
+.nav-file-title[data-path^="10" i],
+.nav-folder-title[data-path^="20" i],
+.nav-folder-title[data-path^="20" i] + .nav-folder-children,
+.nav-file-title[data-path^="20" i],
+.nav-folder-title[data-path^="30" i],
+.nav-folder-title[data-path^="30" i] + .nav-folder-children,
+.nav-file-title[data-path^="30" i],
+.nav-folder-title[data-path^="40" i],
+.nav-folder-title[data-path^="40" i] + .nav-folder-children,
+.nav-file-title[data-path^="40" i],
+.nav-folder-title[data-path^="50" i],
+.nav-folder-title[data-path^="50" i] + .nav-folder-children,
+.nav-file-title[data-path^="50" i],
+.nav-folder-title[data-path^="60" i],
+.nav-folder-title[data-path^="60" i] + .nav-folder-children,
+.nav-file-title[data-path^="60" i],
+.nav-folder-title[data-path^="70" i],
+.nav-folder-title[data-path^="70" i] + .nav-folder-children,
+.nav-file-title[data-path^="70" i],
+.nav-folder-title[data-path^="80" i],
+.nav-folder-title[data-path^="80" i] + .nav-folder-children,
+.nav-file-title[data-path^="80" i],
+.nav-folder-title[data-path^="90" i],
+.nav-folder-title[data-path^="90" i] + .nav-folder-children,
+.nav-file-title[data-path^="90" i] { --petalo-c: var(--petalo-c0); }
+.nav-folder-title[data-path^="01" i],
+.nav-folder-title[data-path^="01" i] + .nav-folder-children,
+.nav-file-title[data-path^="01" i],
+.nav-folder-title[data-path^="11" i],
+.nav-folder-title[data-path^="11" i] + .nav-folder-children,
+.nav-file-title[data-path^="11" i],
+.nav-folder-title[data-path^="21" i],
+.nav-folder-title[data-path^="21" i] + .nav-folder-children,
+.nav-file-title[data-path^="21" i],
+.nav-folder-title[data-path^="31" i],
+.nav-folder-title[data-path^="31" i] + .nav-folder-children,
+.nav-file-title[data-path^="31" i],
+.nav-folder-title[data-path^="41" i],
+.nav-folder-title[data-path^="41" i] + .nav-folder-children,
+.nav-file-title[data-path^="41" i],
+.nav-folder-title[data-path^="51" i],
+.nav-folder-title[data-path^="51" i] + .nav-folder-children,
+.nav-file-title[data-path^="51" i],
+.nav-folder-title[data-path^="61" i],
+.nav-folder-title[data-path^="61" i] + .nav-folder-children,
+.nav-file-title[data-path^="61" i],
+.nav-folder-title[data-path^="71" i],
+.nav-folder-title[data-path^="71" i] + .nav-folder-children,
+.nav-file-title[data-path^="71" i],
+.nav-folder-title[data-path^="81" i],
+.nav-folder-title[data-path^="81" i] + .nav-folder-children,
+.nav-file-title[data-path^="81" i],
+.nav-folder-title[data-path^="91" i],
+.nav-folder-title[data-path^="91" i] + .nav-folder-children,
+.nav-file-title[data-path^="91" i] { --petalo-c: var(--petalo-c1); }
+.nav-folder-title[data-path^="02" i],
+.nav-folder-title[data-path^="02" i] + .nav-folder-children,
+.nav-file-title[data-path^="02" i],
+.nav-folder-title[data-path^="12" i],
+.nav-folder-title[data-path^="12" i] + .nav-folder-children,
+.nav-file-title[data-path^="12" i],
+.nav-folder-title[data-path^="22" i],
+.nav-folder-title[data-path^="22" i] + .nav-folder-children,
+.nav-file-title[data-path^="22" i],
+.nav-folder-title[data-path^="32" i],
+.nav-folder-title[data-path^="32" i] + .nav-folder-children,
+.nav-file-title[data-path^="32" i],
+.nav-folder-title[data-path^="42" i],
+.nav-folder-title[data-path^="42" i] + .nav-folder-children,
+.nav-file-title[data-path^="42" i],
+.nav-folder-title[data-path^="52" i],
+.nav-folder-title[data-path^="52" i] + .nav-folder-children,
+.nav-file-title[data-path^="52" i],
+.nav-folder-title[data-path^="62" i],
+.nav-folder-title[data-path^="62" i] + .nav-folder-children,
+.nav-file-title[data-path^="62" i],
+.nav-folder-title[data-path^="72" i],
+.nav-folder-title[data-path^="72" i] + .nav-folder-children,
+.nav-file-title[data-path^="72" i],
+.nav-folder-title[data-path^="82" i],
+.nav-folder-title[data-path^="82" i] + .nav-folder-children,
+.nav-file-title[data-path^="82" i],
+.nav-folder-title[data-path^="92" i],
+.nav-folder-title[data-path^="92" i] + .nav-folder-children,
+.nav-file-title[data-path^="92" i] { --petalo-c: var(--petalo-c2); }
+.nav-folder-title[data-path^="03" i],
+.nav-folder-title[data-path^="03" i] + .nav-folder-children,
+.nav-file-title[data-path^="03" i],
+.nav-folder-title[data-path^="13" i],
+.nav-folder-title[data-path^="13" i] + .nav-folder-children,
+.nav-file-title[data-path^="13" i],
+.nav-folder-title[data-path^="23" i],
+.nav-folder-title[data-path^="23" i] + .nav-folder-children,
+.nav-file-title[data-path^="23" i],
+.nav-folder-title[data-path^="33" i],
+.nav-folder-title[data-path^="33" i] + .nav-folder-children,
+.nav-file-title[data-path^="33" i],
+.nav-folder-title[data-path^="43" i],
+.nav-folder-title[data-path^="43" i] + .nav-folder-children,
+.nav-file-title[data-path^="43" i],
+.nav-folder-title[data-path^="53" i],
+.nav-folder-title[data-path^="53" i] + .nav-folder-children,
+.nav-file-title[data-path^="53" i],
+.nav-folder-title[data-path^="63" i],
+.nav-folder-title[data-path^="63" i] + .nav-folder-children,
+.nav-file-title[data-path^="63" i],
+.nav-folder-title[data-path^="73" i],
+.nav-folder-title[data-path^="73" i] + .nav-folder-children,
+.nav-file-title[data-path^="73" i],
+.nav-folder-title[data-path^="83" i],
+.nav-folder-title[data-path^="83" i] + .nav-folder-children,
+.nav-file-title[data-path^="83" i],
+.nav-folder-title[data-path^="93" i],
+.nav-folder-title[data-path^="93" i] + .nav-folder-children,
+.nav-file-title[data-path^="93" i] { --petalo-c: var(--petalo-c3); }
+.nav-folder-title[data-path^="04" i],
+.nav-folder-title[data-path^="04" i] + .nav-folder-children,
+.nav-file-title[data-path^="04" i],
+.nav-folder-title[data-path^="14" i],
+.nav-folder-title[data-path^="14" i] + .nav-folder-children,
+.nav-file-title[data-path^="14" i],
+.nav-folder-title[data-path^="24" i],
+.nav-folder-title[data-path^="24" i] + .nav-folder-children,
+.nav-file-title[data-path^="24" i],
+.nav-folder-title[data-path^="34" i],
+.nav-folder-title[data-path^="34" i] + .nav-folder-children,
+.nav-file-title[data-path^="34" i],
+.nav-folder-title[data-path^="44" i],
+.nav-folder-title[data-path^="44" i] + .nav-folder-children,
+.nav-file-title[data-path^="44" i],
+.nav-folder-title[data-path^="54" i],
+.nav-folder-title[data-path^="54" i] + .nav-folder-children,
+.nav-file-title[data-path^="54" i],
+.nav-folder-title[data-path^="64" i],
+.nav-folder-title[data-path^="64" i] + .nav-folder-children,
+.nav-file-title[data-path^="64" i],
+.nav-folder-title[data-path^="74" i],
+.nav-folder-title[data-path^="74" i] + .nav-folder-children,
+.nav-file-title[data-path^="74" i],
+.nav-folder-title[data-path^="84" i],
+.nav-folder-title[data-path^="84" i] + .nav-folder-children,
+.nav-file-title[data-path^="84" i],
+.nav-folder-title[data-path^="94" i],
+.nav-folder-title[data-path^="94" i] + .nav-folder-children,
+.nav-file-title[data-path^="94" i] { --petalo-c: var(--petalo-c4); }
+.nav-folder-title[data-path^="05" i],
+.nav-folder-title[data-path^="05" i] + .nav-folder-children,
+.nav-file-title[data-path^="05" i],
+.nav-folder-title[data-path^="15" i],
+.nav-folder-title[data-path^="15" i] + .nav-folder-children,
+.nav-file-title[data-path^="15" i],
+.nav-folder-title[data-path^="25" i],
+.nav-folder-title[data-path^="25" i] + .nav-folder-children,
+.nav-file-title[data-path^="25" i],
+.nav-folder-title[data-path^="35" i],
+.nav-folder-title[data-path^="35" i] + .nav-folder-children,
+.nav-file-title[data-path^="35" i],
+.nav-folder-title[data-path^="45" i],
+.nav-folder-title[data-path^="45" i] + .nav-folder-children,
+.nav-file-title[data-path^="45" i],
+.nav-folder-title[data-path^="55" i],
+.nav-folder-title[data-path^="55" i] + .nav-folder-children,
+.nav-file-title[data-path^="55" i],
+.nav-folder-title[data-path^="65" i],
+.nav-folder-title[data-path^="65" i] + .nav-folder-children,
+.nav-file-title[data-path^="65" i],
+.nav-folder-title[data-path^="75" i],
+.nav-folder-title[data-path^="75" i] + .nav-folder-children,
+.nav-file-title[data-path^="75" i],
+.nav-folder-title[data-path^="85" i],
+.nav-folder-title[data-path^="85" i] + .nav-folder-children,
+.nav-file-title[data-path^="85" i],
+.nav-folder-title[data-path^="95" i],
+.nav-folder-title[data-path^="95" i] + .nav-folder-children,
+.nav-file-title[data-path^="95" i] { --petalo-c: var(--petalo-c5); }
+.nav-folder-title[data-path^="06" i],
+.nav-folder-title[data-path^="06" i] + .nav-folder-children,
+.nav-file-title[data-path^="06" i],
+.nav-folder-title[data-path^="16" i],
+.nav-folder-title[data-path^="16" i] + .nav-folder-children,
+.nav-file-title[data-path^="16" i],
+.nav-folder-title[data-path^="26" i],
+.nav-folder-title[data-path^="26" i] + .nav-folder-children,
+.nav-file-title[data-path^="26" i],
+.nav-folder-title[data-path^="36" i],
+.nav-folder-title[data-path^="36" i] + .nav-folder-children,
+.nav-file-title[data-path^="36" i],
+.nav-folder-title[data-path^="46" i],
+.nav-folder-title[data-path^="46" i] + .nav-folder-children,
+.nav-file-title[data-path^="46" i],
+.nav-folder-title[data-path^="56" i],
+.nav-folder-title[data-path^="56" i] + .nav-folder-children,
+.nav-file-title[data-path^="56" i],
+.nav-folder-title[data-path^="66" i],
+.nav-folder-title[data-path^="66" i] + .nav-folder-children,
+.nav-file-title[data-path^="66" i],
+.nav-folder-title[data-path^="76" i],
+.nav-folder-title[data-path^="76" i] + .nav-folder-children,
+.nav-file-title[data-path^="76" i],
+.nav-folder-title[data-path^="86" i],
+.nav-folder-title[data-path^="86" i] + .nav-folder-children,
+.nav-file-title[data-path^="86" i],
+.nav-folder-title[data-path^="96" i],
+.nav-folder-title[data-path^="96" i] + .nav-folder-children,
+.nav-file-title[data-path^="96" i] { --petalo-c: var(--petalo-c6); }
+.nav-folder-title[data-path^="07" i],
+.nav-folder-title[data-path^="07" i] + .nav-folder-children,
+.nav-file-title[data-path^="07" i],
+.nav-folder-title[data-path^="17" i],
+.nav-folder-title[data-path^="17" i] + .nav-folder-children,
+.nav-file-title[data-path^="17" i],
+.nav-folder-title[data-path^="27" i],
+.nav-folder-title[data-path^="27" i] + .nav-folder-children,
+.nav-file-title[data-path^="27" i],
+.nav-folder-title[data-path^="37" i],
+.nav-folder-title[data-path^="37" i] + .nav-folder-children,
+.nav-file-title[data-path^="37" i],
+.nav-folder-title[data-path^="47" i],
+.nav-folder-title[data-path^="47" i] + .nav-folder-children,
+.nav-file-title[data-path^="47" i],
+.nav-folder-title[data-path^="57" i],
+.nav-folder-title[data-path^="57" i] + .nav-folder-children,
+.nav-file-title[data-path^="57" i],
+.nav-folder-title[data-path^="67" i],
+.nav-folder-title[data-path^="67" i] + .nav-folder-children,
+.nav-file-title[data-path^="67" i],
+.nav-folder-title[data-path^="77" i],
+.nav-folder-title[data-path^="77" i] + .nav-folder-children,
+.nav-file-title[data-path^="77" i],
+.nav-folder-title[data-path^="87" i],
+.nav-folder-title[data-path^="87" i] + .nav-folder-children,
+.nav-file-title[data-path^="87" i],
+.nav-folder-title[data-path^="97" i],
+.nav-folder-title[data-path^="97" i] + .nav-folder-children,
+.nav-file-title[data-path^="97" i] { --petalo-c: var(--petalo-c7); }
+.nav-folder-title[data-path^="08" i],
+.nav-folder-title[data-path^="08" i] + .nav-folder-children,
+.nav-file-title[data-path^="08" i],
+.nav-folder-title[data-path^="18" i],
+.nav-folder-title[data-path^="18" i] + .nav-folder-children,
+.nav-file-title[data-path^="18" i],
+.nav-folder-title[data-path^="28" i],
+.nav-folder-title[data-path^="28" i] + .nav-folder-children,
+.nav-file-title[data-path^="28" i],
+.nav-folder-title[data-path^="38" i],
+.nav-folder-title[data-path^="38" i] + .nav-folder-children,
+.nav-file-title[data-path^="38" i],
+.nav-folder-title[data-path^="48" i],
+.nav-folder-title[data-path^="48" i] + .nav-folder-children,
+.nav-file-title[data-path^="48" i],
+.nav-folder-title[data-path^="58" i],
+.nav-folder-title[data-path^="58" i] + .nav-folder-children,
+.nav-file-title[data-path^="58" i],
+.nav-folder-title[data-path^="68" i],
+.nav-folder-title[data-path^="68" i] + .nav-folder-children,
+.nav-file-title[data-path^="68" i],
+.nav-folder-title[data-path^="78" i],
+.nav-folder-title[data-path^="78" i] + .nav-folder-children,
+.nav-file-title[data-path^="78" i],
+.nav-folder-title[data-path^="88" i],
+.nav-folder-title[data-path^="88" i] + .nav-folder-children,
+.nav-file-title[data-path^="88" i],
+.nav-folder-title[data-path^="98" i],
+.nav-folder-title[data-path^="98" i] + .nav-folder-children,
+.nav-file-title[data-path^="98" i] { --petalo-c: var(--petalo-c8); }
+.nav-folder-title[data-path^="09" i],
+.nav-folder-title[data-path^="09" i] + .nav-folder-children,
+.nav-file-title[data-path^="09" i],
+.nav-folder-title[data-path^="19" i],
+.nav-folder-title[data-path^="19" i] + .nav-folder-children,
+.nav-file-title[data-path^="19" i],
+.nav-folder-title[data-path^="29" i],
+.nav-folder-title[data-path^="29" i] + .nav-folder-children,
+.nav-file-title[data-path^="29" i],
+.nav-folder-title[data-path^="39" i],
+.nav-folder-title[data-path^="39" i] + .nav-folder-children,
+.nav-file-title[data-path^="39" i],
+.nav-folder-title[data-path^="49" i],
+.nav-folder-title[data-path^="49" i] + .nav-folder-children,
+.nav-file-title[data-path^="49" i],
+.nav-folder-title[data-path^="59" i],
+.nav-folder-title[data-path^="59" i] + .nav-folder-children,
+.nav-file-title[data-path^="59" i],
+.nav-folder-title[data-path^="69" i],
+.nav-folder-title[data-path^="69" i] + .nav-folder-children,
+.nav-file-title[data-path^="69" i],
+.nav-folder-title[data-path^="79" i],
+.nav-folder-title[data-path^="79" i] + .nav-folder-children,
+.nav-file-title[data-path^="79" i],
+.nav-folder-title[data-path^="89" i],
+.nav-folder-title[data-path^="89" i] + .nav-folder-children,
+.nav-file-title[data-path^="89" i],
+.nav-folder-title[data-path^="99" i],
+.nav-folder-title[data-path^="99" i] + .nav-folder-children,
+.nav-file-title[data-path^="99" i] { --petalo-c: var(--petalo-c9); }

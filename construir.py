@@ -43,9 +43,13 @@ def fuentes_css():
 
 
 def selector(prefijos):
-    return ",\n".join(
-        f'.nav-folder:has(> .nav-folder-title[data-path^="{p}" i])' for p in prefijos
-    )
+    """El título de la carpeta, su contenido y cada archivo de dentro llevan
+    el color. Sin :has, que en bóvedas grandes hace lento el explorador."""
+    trozos = []
+    for p in prefijos:
+        t = f'.nav-folder-title[data-path^="{p}" i]'
+        trozos += [t, f"{t} + .nav-folder-children", f'.nav-file-title[data-path^="{p}" i]']
+    return ",\n".join(trozos)
 
 
 def carpetas_css():

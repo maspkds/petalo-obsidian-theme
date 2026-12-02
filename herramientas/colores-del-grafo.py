@@ -46,8 +46,10 @@ def reglas_de(grupo):
     for tipo, valor in ts:
         v = css_valor(valor)
         if tipo == "path":
-            carpetas.append(f'.nav-folder:has(> .nav-folder-title[data-path^="{v}"])')
-            dentro.append(f'.nav-file-title[data-path^="{v}"]')
+            for ruta in (f'[data-path="{v}"]', f'[data-path^="{v}/"]'):
+                carpetas.append(f".nav-folder-title{ruta}")
+                carpetas.append(f".nav-folder-title{ruta} + .nav-folder-children")
+            dentro.append(f'.nav-file-title[data-path^="{v}/"]')
         else:
             sueltos.append(f'.nav-file-title[data-path="{v}.md"]')
             sueltos.append(f'.nav-file-title[data-path$="/{v}.md"]')

@@ -1,4 +1,7 @@
-# Pétalo
+# Petalo
+
+**Pétalo** (petal, in Spanish).
+
 
 Un tema de Obsidian para **leer y trabajar a gusto**, pensado para quien no viene de la informática.
 Papel cálido, letra de libro y carpetas con color.
@@ -22,7 +25,18 @@ Papel cálido, letra de libro y carpetas con color.
 - **Tu color.** El rosa malva es el de fábrica. Si eliges otro en *Ajustes → Apariencia → Color acentuado*, títulos, enlaces y botones cambian con él.
 - **Claro y oscuro.**
 
+## Installation
+
+**From Obsidian (recommended):** *Settings → Appearance → Themes → Manage*, search for **Petalo**, then *Install and use*.
+
+**By hand:** download `theme.css` and `manifest.json` from the latest release, put them in `.obsidian/themes/Petalo/` inside your vault, and choose **Petalo** in *Settings → Appearance → Themes*.
+
+No Style Settings plugin is needed. To customise it, see *Cambiar cosas / Customise* below.
+
 ## Instalar
+
+Desde Obsidian: *Ajustes → Apariencia → Temas → Administrar*, busca **Petalo** e instálalo. O a mano:
+
 
 1. Descarga `theme.css` y `manifest.json`.
 2. En tu bóveda, crea la carpeta `.obsidian/themes/Petalo/` y pon dentro los dos archivos.
@@ -54,7 +68,7 @@ En un fragmento de CSS propio:
 .nav-folder:has(> .nav-folder-title[data-path^="Recetas"]) { --petalo-c: #E07B2E; }
 ```
 
-## Cambiar cosas
+## Cambiar cosas / Customise
 
 En un fragmento de CSS:
 

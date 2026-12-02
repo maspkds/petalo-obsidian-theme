@@ -294,7 +294,6 @@ body {
 .markdown-rendered p,
 .markdown-rendered li {
   text-wrap: pretty;
-  hanging-punctuation: first;
 }
 
 /* El nombre del archivo: una etiqueta discreta encima, no un segundo título */
@@ -438,10 +437,10 @@ body {
   line-height: 1.5;
   font-variant-numeric: lining-nums tabular-nums;
 }
-.markdown-rendered th,
-.markdown-rendered td {
-  border: 0 !important;
-  border-bottom: 1px solid var(--table-border-color) !important;
+.markdown-rendered table th,
+.markdown-rendered table td {
+  border: 0;
+  border-bottom: 1px solid var(--table-border-color);
   padding: 0.6em 0.95em;
   vertical-align: top;
 }
@@ -450,7 +449,7 @@ body {
   letter-spacing: 0.03em;
   text-align: start;
 }
-.markdown-rendered tbody tr:last-child td { border-bottom: 0 !important; }
+.markdown-rendered table tbody tr:last-child td { border-bottom: 0; }
 .markdown-rendered tbody tr:nth-child(even) { background: var(--table-row-alt-background); }
 @media (hover: hover) {
   .markdown-rendered tbody tr:hover { background: var(--petalo-suave-2); }
@@ -461,13 +460,9 @@ body {
   padding: 0.95em 1.2em;
   border: 0;
   mix-blend-mode: normal;
-  /* Obsidian da el color del recuadro a veces como «r, g, b» y a veces como #hex:
-     color-mix vale para los dos */
-  background-color: color-mix(in srgb, rgb(var(--callout-color)) 9%, transparent);
   background-color: color-mix(in srgb, var(--callout-color) 9%, transparent);
 }
 .theme-dark .callout {
-  background-color: color-mix(in srgb, rgb(var(--callout-color)) 14%, transparent);
   background-color: color-mix(in srgb, var(--callout-color) 14%, transparent);
 }
 .callout-title {
@@ -541,7 +536,7 @@ body {
 }
 
 /* Cada carpeta lleva su color a todo lo que tiene dentro */
-.nav-folder {
+.nav-folder-children {
   --nav-indentation-guide-color: color-mix(in srgb, var(--petalo-c) 38%, transparent);
 }
 
@@ -882,14 +877,15 @@ button.mod-cta {
 }
 
 @media (prefers-reduced-motion: reduce) {
-  * { transition: none !important; }
+  body, body * { transition-duration: 0s; }
 }
 
 /* ============================================================
    5. COLORES DE CARPETA POR DEFECTO
    Cada carpeta de primer nivel recibe un color según cómo empieza su
-   nombre, y lo hereda todo lo que tiene dentro. Es estable: no cambia al
-   desplazarse ni al abrir y cerrar carpetas.
+   nombre. Lo llevan su título, su contenido y todos los archivos de dentro
+   (por su ruta). Es estable: no cambia al desplazarse ni al abrir
+   y cerrar carpetas.
    Para usar los mismos colores que tu vista de grafo, mira el LÉEME
    (herramientas/colores-del-grafo.py).
    ============================================================ */
