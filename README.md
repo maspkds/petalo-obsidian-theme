@@ -5,7 +5,7 @@ Papel cálido, letra de libro y carpetas con color.
 
 *A warm, book-like Obsidian theme with colour-coded folders, made for people who are not technical. Light and dark.*
 
-![Pétalo, en claro y en oscuro](capturas/portada.png)
+![Pétalo](capturas/portada.png)
 
 | Claro | Oscuro |
 |---|---|
